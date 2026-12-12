@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CITY OF EKURHULENI | HSDOLAI Land Acquisition Opportunity Portal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;display:flex;flex-direction:column;height:100vh;background:#f4f7fb;color:#1e293b}
+header{background:linear-gradient(120deg,#0b2545 0%,#134074 60%,#0d9488 100%);color:#fff;padding:11px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 10px rgba(11,37,69,0.22)}
+.brand{display:flex;align-items:center;gap:10px;font-size:14.5px}.pillTag{background:rgba(255,255,255,0.18);padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.bar{background:#fff;padding:8px 20px;display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid #e2e8f0;align-items:center}
+select,input{padding:6px 9px;font-size:11.5px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f172a;outline:none}
+#sF{min-width:185px}#minSz{width:110px}
+button{padding:6px 12px;font-size:11.5px;border:none;border-radius:8px;background:#134074;color:#fff;font-weight:600;cursor:pointer}
+button.alt{background:linear-gradient(135deg,#0d9488,#059669)}button.hot{background:#e11d48}
+.kpis{display:flex;gap:12px;padding:10px 20px;background:#f4f7fb}
+.card{flex:1;background:#fff;border-radius:12px;padding:9px 14px;box-shadow:0 3px 10px rgba(15,23,42,0.05);border-top:4px solid #134074}
+.card h4{margin:0;font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:0.5px}.card p{margin:3px 0 0;font-size:18px;font-weight:800;color:#0f172a}
+.main{display:flex;flex:1;overflow:hidden;padding:0 20px 14px;gap:14px}
+.mapBox{flex:1.35;position:relative;background:#0f172a;overflow:hidden;border-radius:14px;box-shadow:0 4px 16px rgba(15,23,42,0.12);border:1px solid #cbd5e1}
+canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.zBtns{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:5px}
+.zBtns button{width:32px;height:32px;padding:0;font-size:15px;background:rgba(11,37,69,0.92);border:1px solid rgba(255,255,255,0.25);border-radius:8px}
+.leg{position:absolute;bottom:12px;left:12px;background:rgba(255,255,255,0.96);padding:9px 13px;border-radius:10px;font-size:10.5px;box-shadow:0 4px 12px rgba(0,0,0,0.18)}
+.leg div{display:flex;align-items:center;gap:6px;margin-top:3px}.sw{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,0.25)}
+#infoBox{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.98);padding:11px 14px;border-radius:10px;font-size:11px;border-top:4px solid #0d9488;max-width:275px;display:none;box-shadow:0 6px 18px rgba(0,0,0,0.22);line-height:1.45;white-space:pre-line}
+.sideBox{flex:1.2;display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(15,23,42,0.08);border:1px solid #e2e8f0;overflow:hidden}
+.tabs{display:flex;background:#f8fafc;padding:6px;gap:5px;border-bottom:1px solid #e2e8f0}
+.tab{flex:1;padding:7px 5px;text-align:center;font-size:11px;font-weight:600;cursor:pointer;color:#64748b;border-radius:8px}
+.tab.act{color:#fff;background:linear-gradient(135deg,#134074,#0d9488)}
+.pane{flex:1;overflow:auto}.pane.pad{padding:12px}
+table{width:100%;border-collapse:collapse;font-size:11px}th,td{border-bottom:1px solid #f1f5f9;padding:5px 7px;text-align:left}
+th{background:#f8fafc;color:#334155;font-weight:700;position:sticky;top:0;border-bottom:2px solid #cbd5e1}tr:hover{background:#f0fdfa;cursor:pointer}
+.cGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cCard{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px}
+.cCard.full{grid-column:1/-1}.cCard h5{margin:0 0 8px;font-size:11.5px;color:#0f172a;border-bottom:1px solid #e2e8f0;padding-bottom:4px}
+.donutWrap{display:flex;align-items:center;gap:10px}.legList{font-size:10.5px;line-height:1.55}
+.colChart{display:flex;align-items:flex-end;justify-content:space-around;height:115px;padding-top:16px;border-bottom:1px solid #cbd5e1}
+.colItem{display:flex;flex-direction:column;align-items:center;width:22%;height:100%;justify-content:flex-end}
+.colBar{width:100%;border-radius:5px 5px 0 0;min-height:3px}.colVal{font-size:10px;font-weight:700;margin-bottom:2px}.colLbl{font-size:10px;text-align:center;margin-top:4px;color:#475569}
+.bRow{margin-bottom:6px;font-size:10.5px}.bBg{background:#e2e8f0;height:12px;border-radius:6px;overflow:hidden;margin-top:2px}.bFill{height:100%;border-radius:6px}
+.badge{padding:2px 7px;border-radius:10px;font-weight:700;font-size:9.5px;color:#fff}.ok{background:#10b981}.cond{background:#f59e0b}.no{background:#ef4444}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand"><strong>CITY OF EKURHULENI</strong> &nbsp;|&nbsp; HSDOLAI Land Acquisition Opportunity Portal <span class="pillTag">SDI Decision Support</span></div>
+  <div style="font-size:11px">Manual File: <input type="file" id="fIn" accept=".geojson,.json" style="background:#fff;color:#000;padding:2px 5px;border-radius:6px"></div>
+</header>
+<div class="bar">
+  <select id="tF"><option value="ALL">All Investment Tiers</option><option value="1. Immediate Development Opportunity">1. Immediate Development Opportunity</option><option value="2. Medium-Term Strategic Acquisition">2. Medium-Term Strategic Acquisition</option><option value="3. Long-Term Land Banking Opportunity">3. Long-Term Land Banking Opportunity</option></select>
+  <select id="dF"><option value="ALL">All Demand Pressures</option><option value="1. Critical Pressure">1. Critical Pressure</option><option value="2. High Pressure">2. High Pressure</option><option value="3. Moderate Pressure">3. Moderate Pressure</option><option value="4. Low Pressure">4. Low Pressure</option></select>
+  <select id="oF"><option value="ALL">All Ownership (EMM & PRV)</option><option value="EMM">Municipal (EMM)</option><option value="PRV">Private (PRV)</option></select>
+  <select id="devF"><option value="ALL">All Developability</option><option value="DEV">Developable Land</option><option value="COND">Conditionally Developable (Dolomite)</option><option value="NON">Undevelopable / Constrained</option></select>
+  <input type="number" id="minSz" placeholder="Min Size (m²)" min="0">
+  <input type="text" id="sF" placeholder="Township, Prop Desc, GIS Key...">
+  <button onclick="run()">Filter</button>
+  <button class="hot" id="hotBtn" onclick="toggleHot()">ML Hot Spots: ON</button>
+  <button class="alt" onclick="dlCSV()">Export CSV</button>
+</div>
+<div class="kpis">
+  <div class="card"><h4>Filtered Vacant Parcels</h4><p id="k1">0</p></div>
+  <div class="card" style="border-color:#10b981"><h4>Tier 1: Immediate Opportunity</h4><p id="k2">0</p></div>
+  <div class="card" style="border-color:#0d9488"><h4>Developable + Conditional</h4><p id="k3">0</p></div>
+  <div class="card" style="border-color:#f59e0b"><h4>Total Stand Area (ha)</h4><p id="k4">0</p></div>
+</div>
+<div class="main">
+  <div class="mapBox">
+    <canvas id="cv"></canvas>
+    <div class="zBtns"><button onclick="stepZ(1)">+</button><button onclick="stepZ(-1)">−</button><button onclick="resetView()">R</button></div>
+    <div id="infoBox"></div>
+    <div class="leg"><strong>Map Symbology & Overlays</strong>
+      <div><span class="sw" style="background:#00e676"></span>1. Immediate / Developable</div>
+      <div><span class="sw" style="background:#ffab00"></span>2. Medium-Term / Conditional (Dolomite)</div>
+      <div><span class="sw" style="background:#38bdf8"></span>3. Long-Term Land Banking</div>
+      <div><span class="sw" style="background:#ef4444"></span>Undevelopable (Screening Tab)</div>
+      <div><span class="sw" style="background:rgba(244,63,94,0.65);border-radius:50%"></span>ML Demand Hot Spot Zone</div>
+    </div>
+  </div>
+  <div class="sideBox">
+    <div class="tabs">
+      <div class="tab act" id="tab1" onclick="swTab(1)">Acquisition Register (Largest First)</div>
+      <div class="tab" id="tab2" onclick="swTab(2)">Statistical Charts</div>
+      <div class="tab" id="tab3" onclick="swTab(3)">Developability Screening</div>
+    </div>
+    <div class="pane" id="pane1"><table><thead><tr><th>GIS Key</th><th>Township / Suburb</th><th>Prop Desc</th><th>Owner</th><th>Size (m²)</th><th>Tier</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="pane pad" id="pane2" style="display:none"></div>
+    <div class="pane" id="pane3" style="display:none"><table><thead><tr><th>GIS Key</th><th>Township</th><th>MSDF</th><th>Dolomite</th><th>Undermined</th><th>EBOSS</th><th>Degraded</th><th>Status</th></tr></thead><tbody id="tbDev"></tbody></table></div>
+  </div>
+</div>
+
+<script>
+var feats=[],filt=[],selIdx=-1,curTab=1,showHot=true,cam={cx:28.28,cy:-26.22,z:10.2},tiles={},cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var host='https'+'://'+'server.'+'arcgisonline'+'.com/ArcGIS/rest/services/';
+var satU=host+'World_Imagery/MapServer/tile/',stU=host+'Reference/World_Transportation/MapServer/tile/',lblU=host+'Reference/World_Boundaries_and_Places/MapServer/tile/';
+function props(f){return f.properties||f.attributes||{};}
+function devStatus(p){if(Number(p.UNDERMININ)>0||Number(p.EBOSS)>0||Number(p.DEGRADED)>0||(p.Inv_Tier||'').indexOf('3.')===0)return'NON';if(Number(p.DOLOMITE)>0)return'COND';return'DEV';}
+function devLabel(s){return s==='DEV'?'Developable':(s==='COND'?'Conditionally Developable':'Undevelopable');}
+function rings(f){if(!f.geometry)return[];if(f.geometry.rings)return f.geometry.rings;if(f.geometry.type==='Polygon')return f.geometry.coordinates;if(f.geometry.type==='MultiPolygon')return f.geometry.coordinates.reduce(function(a,b){return a.concat(b);},[]);return[];}
+function col(p){if(curTab===3){var s=devStatus(p);return s==='DEV'?'#00e676':(s==='COND'?'#ffab00':'#ef4444');}var t=p.Inv_Tier;if(!t)return'#94a3b8';if(t.indexOf('1.')===0)return'#00e676';if(t.indexOf('2.')===0)return'#ffab00';return'#38bdf8';}
+function lon2x(l,z){return(l+180)/360*Math.pow(2,z);}function lat2y(l,z){return(1-Math.log(Math.tan(l*Math.PI/180)+1/Math.cos(l*Math.PI/180))/Math.PI)/2*Math.pow(2,z);}
+document.getElementById('fIn').onchange=function(e){var r=new FileReader();r.onload=function(ev){feats=(JSON.parse(ev.target.result).features)||[];run();};r.readAsText(e.target.files[0]);};
+fetch('register.geojson').then(function(r){return r.json();}).then(function(d){feats=d.features||[];run();}).catch(function(){});
+['tF','dF','oF','devF','minSz','sF'].forEach(function(id){document.getElementById(id).oninput=run;});
+function swTab(n){curTab=n;[1,2,3].forEach(function(i){document.getElementById('pane'+i).style.display=n===i?'block':'none';document.getElementById('tab'+i).className=n===i?'tab act':'tab';});draw();}
+function toggleHot(){showHot=!showHot;document.getElementById('hotBtn').innerText='ML Hot Spots: '+(showHot?'ON':'OFF');draw();}
+function donutSVG(items,tot){var r=40,c=2*Math.PI*r,off=0,svg='<svg width="105" height="105" viewBox="0 0 110 110">';items.forEach(function(it){var dash=(it[1]/(tot||1))*c;svg+='<circle cx="55" cy="55" r="'+r+'" fill="transparent" stroke="'+it[2]+'" stroke-width="18" stroke-dasharray="'+dash+' '+c+'" stroke-dashoffset="-'+off+'" transform="rotate(-90 55 55)"/>';off+=dash;});return svg+'<circle cx="55" cy="55" r="28" fill="#f8fafc"/><text x="55" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">'+tot.toLocaleString()+'</text></svg>';}
+function run(){
+var t=document.getElementById('tF').value,d=document.getElementById('dF').value,o=document.getElementById('oF').value,dv=document.getElementById('devF').value,ms=parseFloat(document.getElementById('minSz').value)||0,s=document.getElementById('sF').value.toLowerCase();
+filt=feats.filter(function(f){var p=props(f),l=((p.TOWNSHIP||'')+' '+(p.SUBURB||'')+' '+(p.PROPDESC||'')+' '+(p.GIS_KEY||'')).toLowerCase(),st=devStatus(p),sz=parseFloat(p.STAND_SIZ)||0;return(t==='ALL'||p.Inv_Tier===t)&&(d==='ALL'||p.Dem_Press===d)&&(o==='ALL'||(p.OWNERGROUP||'').indexOf(o)!==-1)&&(dv==='ALL'||dv===st)&&(sz>=ms)&&(!s||l.indexOf(s)!==-1);});
+filt.sort(function(a,b){return(parseFloat(props(b).STAND_SIZ)||0)-(parseFloat(props(a).STAND_SIZ)||0);});
+selIdx=-1;document.getElementById('infoBox').style.display='none';
+var devCnt=filt.filter(function(f){return devStatus(props(f))==='DEV';}).length,condCnt=filt.filter(function(f){return devStatus(props(f))==='COND';}).length;
+document.getElementById('k1').innerText=filt.length.toLocaleString();
+document.getElementById('k2').innerText=filt.filter(function(f){return(props(f).Inv_Tier||'').indexOf('1.')===0;}).length.toLocaleString();
+document.getElementById('k3').innerText=(devCnt+condCnt).toLocaleString();
+document.getElementById('k4').innerText=(filt.reduce(function(a,f){return a+(parseFloat(props(f).STAND_SIZ)||0);},0)/10000).toFixed(1).toLocaleString();
+document.getElementById('tb').innerHTML=filt.slice(0,250).map(function(f,i){var p=props(f);return'<tr onclick="selP('+i+',true)"><td>'+(p.GIS_KEY||'')+'</td><td>'+(p.TOWNSHIP||p.SUBURB||'')+'</td><td>'+(p.PROPDESC||'')+'</td><td>'+(p.OWNERGROUP||'')+'</td><td>'+(Number(p.STAND_SIZ)||0).toLocaleString()+'</td><td>'+(p.Inv_Tier||'').split('.')[0]+'</td></tr>';}).join('');
+document.getElementById('tbDev').innerHTML=filt.slice(0,250).map(function(f,i){var p=props(f),st=devStatus(p),cls=st==='DEV'?'ok':(st==='COND'?'cond':'no');return'<tr onclick="selP('+i+',true)"><td>'+(p.GIS_KEY||'')+'</td><td>'+(p.TOWNSHIP||p.SUBURB||'')+'</td><td>'+(p.MSDF||'')+'</td><td>'+(Number(p.DOLOMITE)>0?'Yes (Study)':'No')+'</td><td>'+(Number(p.UNDERMININ)>0?'Yes':'No')+'</td><td>'+(Number(p.EBOSS)>0?'Yes':'No')+'</td><td>'+(Number(p.DEGRADED)>0?'Yes':'No')+'</td><td><span class="badge '+cls+'">'+devLabel(st)+'</span></td></tr>';}).join('');
+var t1=filt.filter(function(f){return(props(f).Inv_Tier||'').indexOf('1.')===0;}).length,t2=filt.filter(function(f){return(props(f).Inv_Tier||'').indexOf('2.')===0;}).length,t3=filt.length-t1-t2;
+var d1=filt.filter(function(f){return(props(f).Dem_Press||'').indexOf('1.')===0;}).length,d2=filt.filter(function(f){return(props(f).Dem_Press||'').indexOf('2.')===0;}).length,d3=filt.filter(function(f){return(props(f).Dem_Press||'').indexOf('3.')===0;}).length,d4=filt.length-d1-d2-d3;
+var tiers=[['Tier 1: Immediate',t1,'#10b981'],['Tier 2: Medium-Term',t2,'#f59e0b'],['Tier 3: Land Banking',t3,'#0284c7']],devs=[['Developable',devCnt,'#10b981'],['Conditional (Dolomite)',condCnt,'#f59e0b'],['Undevelopable',filt.length-devCnt-condCnt,'#ef4444']];
+var dems=[['Critical',d1,'#ef4444'],['High',d2,'#f97316'],['Moderate',d3,'#eab308'],['Low',d4,'#22c55e']],maxD=Math.max(d1,d2,d3,d4,1),tMap={};
+filt.forEach(function(f){var k=props(f).TOWNSHIP||props(f).SUBURB||'Unknown';tMap[k]=(tMap[k]||0)+1;});
+var topT=Object.keys(tMap).map(function(k){return[k,tMap[k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,5),maxT=(topT[0]?topT[0][1]:1);
+document.getElementById('pane2').innerHTML='<div class="cGrid"><div class="cCard"><h5>Investment Tier Share</h5><div class="donutWrap">'+donutSVG(tiers,filt.length)+'<div class="legList">'+tiers.map(function(x){return'<div><span class="sw" style="background:'+x[2]+'"></span> '+x[0]+': <b>'+x[1].toLocaleString()+'</b></div>';}).join('')+'</div></div></div><div class="cCard"><h5>Land Developability Share</h5><div class="donutWrap">'+donutSVG(devs,filt.length)+'<div class="legList">'+devs.map(function(x){return'<div><span class="sw" style="background:'+x[2]+'"></span> '+x[0]+': <b>'+x[1].toLocaleString()+'</b></div>';}).join('')+'</div></div></div><div class="cCard full"><h5>ML Housing Demand Pressure</h5><div class="colChart">'+dems.map(function(x){return'<div class="colItem"><div class="colVal">'+x[1].toLocaleString()+'</div><div class="colBar" style="height:'+Math.max(4,Math.round(x[1]/maxD*95))+'%;background:'+x[2]+'"></div><div class="colLbl">'+x[0]+'</div></div>';}).join('')+'</div></div><div class="cCard full"><h5>Top 5 Townships / Suburbs</h5>'+topT.map(function(x){var pc=(x[1]/maxT*100).toFixed(0);return'<div class="bRow"><div style="display:flex;justify-content:space-between"><span>'+x[0]+'</span><b>'+x[1].toLocaleString()+' parcels</b></div><div class="bBg"><div class="bFill" style="width:'+pc+'%;background:#0d9488"></div></div></div>';}).join('')+'</div></div>';
+draw();
+}
+
+function dL(b,z,cx,cy,ts,x0,y0,x1,y1){for(var x=x0;x<=x1;x++){for(var y=y0;y<=y1;y++){var k=b+z+'/'+y+'/'+x,px=cv.width/2+(x-cx)*ts,py=cv.height/2+(y-cy)*ts;if(!tiles[k]){var img=new Image();img.onload=draw;img.src=k;tiles[k]=img;}if(tiles[k].complete&&tiles[k].naturalWidth)ctx.drawImage(tiles[k],px,py,ts+1,ts+1);}}}
+function draw(){
+cv.width=cv.clientWidth;cv.height=cv.clientHeight;var z=Math.round(cam.z),cx=lon2x(cam.cx,z),cy=lat2y(cam.cy,z),ts=256*Math.pow(2,cam.z-z),x0=Math.floor(cx-cv.width/(2*ts)),y0=Math.floor(cy-cv.height/(2*ts)),x1=Math.ceil(cx+cv.width/(2*ts)),y1=Math.ceil(cy+cv.height/(2*ts));
+ctx.fillStyle='#0f172a';ctx.fillRect(0,0,cv.width,cv.height);dL(satU,z,cx,cy,ts,x0,y0,x1,y1);
+if(showHot){filt.slice(0,4000).forEach(function(f){var dp=props(f).Dem_Press||'';if(dp.indexOf('1.')!==0&&dp.indexOf('2.')!==0)return;var rs=rings(f);if(!rs.length||!rs[0].length)return;var sx=cv.width/2+(lon2x(rs[0][0][0],z)-cx)*ts,sy=cv.height/2+(lat2y(rs[0][0][1],z)-cy)*ts,rad=Math.max(16,ts*0.025);var g=ctx.createRadialGradient(sx,sy,2,sx,sy,rad);g.addColorStop(0,dp.indexOf('1.')===0?'rgba(244,63,94,0.38)':'rgba(249,115,22,0.28)');g.addColorStop(1,'rgba(244,63,94,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,rad,0,Math.PI*2);ctx.fill();});}
+filt.slice(0,5500).forEach(function(f,i){var rs=rings(f);if(!rs.length)return;ctx.fillStyle=col(props(f));ctx.globalAlpha=(i===selIdx?0.95:0.72);ctx.strokeStyle=(i===selIdx?'#ff0055':'#ffffff');ctx.lineWidth=(i===selIdx?2.5:0.7);rs.forEach(function(r){ctx.beginPath();r.forEach(function(pt,j){var sx=cv.width/2+(lon2x(pt[0],z)-cx)*ts,sy=cv.height/2+(lat2y(pt[1],z)-cy)*ts;j?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy);});ctx.closePath();ctx.fill();ctx.stroke();});});
+ctx.globalAlpha=0.55;dL(stU,z,cx,cy,ts,x0,y0,x1,y1);ctx.globalAlpha=1;dL(lblU,z,cx,cy,ts,x0,y0,x1,y1);
+}
+function selP(i,zm){selIdx=i;var rs=rings(filt[i]),p=props(filt[i]),st=devStatus(p),box=document.getElementById('infoBox');if(zm&&rs.length&&rs[0].length){cam.cx=rs[0][0][0];cam.cy=rs[0][0][1];cam.z=17;}draw();box.style.display='block';box.innerText='STAND & DEVELOPABILITY\nGIS Key: '+(p.GIS_KEY||'')+'\nTownship: '+(p.TOWNSHIP||p.SUBURB||'')+'\nProp Desc: '+(p.PROPDESC||'')+'\nMSDF: '+(p.MSDF||'')+'\nOwner: '+(p.OWNER_NAME||'')+' ('+(p.OWNERGROUP||'')+')\nStatus: '+devLabel(st).toUpperCase()+'\nSize: '+(Number(p.STAND_SIZ)||0).toLocaleString()+' m²\nTier: '+(p.Inv_Tier||'')+'\nDemand: '+(p.Dem_Press||'');}
+function stepZ(d){cam.z=Math.max(9,Math.min(19,cam.z+d));draw();}function resetView(){cam={cx:28.28,cy:-26.22,z:10.2};selIdx=-1;document.getElementById('infoBox').style.display='none';draw();}
+var drag=false,mv=false,lx=0,ly=0;cv.onmousedown=function(e){drag=true;mv=false;lx=e.clientX;ly=e.clientY;};window.onmouseup=function(){drag=false;};window.onmousemove=function(e){if(!drag)return;if(Math.abs(e.clientX-lx)>3||Math.abs(e.clientY-ly)>3)mv=true;var sc=360/(256*Math.pow(2,cam.z));cam.cx-=(e.clientX-lx)*sc;cam.cy+=(e.clientY-ly)*sc*0.9;lx=e.clientX;ly=e.clientY;draw();};
+cv.onclick=function(e){if(mv)return;var rc=cv.getBoundingClientRect(),mx=e.clientX-rc.left,my=e.clientY-rc.top,z=Math.round(cam.z),cx=lon2x(cam.cx,z),cy=lat2y(cam.cy,z),ts=256*Math.pow(2,cam.z-z);for(var i=0;i<Math.min(filt.length,5500);i++){var rs=rings(filt[i]);for(var k=0;k<rs.length;k++){var py=rs[k].map(function(pt){return[cv.width/2+(lon2x(pt[0],z)-cx)*ts,cv.height/2+(lat2y(pt[1],z)-cy)*ts];});var inP=false;for(var a=0,b=py.length-1;a<py.length;b=a++){if(((py[a][1]>my)!==(py[b][1]>my))&&(mx<(py[b][0]-py[a][0])*(my-py[a][1])/(py[b][1]-py[a][1])+py[a][0]))inP=!inP;}if(inP){selP(i,false);return;}}}};
+cv.onwheel=function(e){e.preventDefault();stepZ(e.deltaY<0?0.7:-0.7);};window.onresize=draw;
+function dlCSV(){if(!filt.length)return;var ks=['GIS_KEY','TOWNSHIP','SUBURB','PROPDESC','MSDF','OWNER_NAME','OWNERGROUP','ZONING','STAND_SIZ','Inv_Tier','Dem_Press'],out=[ks.join(',')].concat(filt.map(function(f){var p=props(f);return ks.map(function(k){return'"'+String(p[k]||'').replace(/"/g,'""')+'"';}).join(',');}));var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/csv'}));a.download='Filtered_Land_Register.csv';a.click();}
+</script>
+</body>
+</html>
